@@ -1,3 +1,4 @@
+import { PageContent } from "./page.model";
 import { Unit } from "./unit.model";
 
 export interface Guide {
@@ -5,7 +6,7 @@ export interface Guide {
     order: number;
     title: string;
     caption: string;
-    overview: string;
+    content: PageContent[];
     description: string;
     units: Promise<Unit[]>;
 }

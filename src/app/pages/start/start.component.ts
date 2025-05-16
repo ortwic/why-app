@@ -101,7 +101,7 @@ export class StartComponent {
     }
 
     get overview() {
-        return this._guide?.overview;
+        return this._guide?.content;
     }
 
     resource(key: string) {
