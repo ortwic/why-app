@@ -1,5 +1,6 @@
 import { ActivatedRouteSnapshot, Routes } from '@angular/router';
 import { termsOfUseGuard } from './guards/terms-of-use.guard';
+import { paywallGuard } from './guards/paywall.guard';
 import { StartComponent } from './routes/start/start.component';
 import { PageComponent } from './routes/page/page.component';
 import { BlogComponent } from './routes/blog/blog.component';
@@ -25,6 +26,7 @@ export const routes: Routes = [
     { 
         path: 'p/:unit/:page',
         component: PageComponent,
+        canActivate: [paywallGuard],
         resolve: {
             unit: (route: ActivatedRouteSnapshot) => route.params['unit'],
             page: (route: ActivatedRouteSnapshot) => route.params['page']
