@@ -14,5 +14,3 @@ Only what is specific for this project. Everything else is in these files:
 - Angular 17 with Firebase, packages with pnpm.
 - Integration branch: `develop`.
 - Check: `pnpm build`, tests: `pnpm test` (needs the Firestore emulator).
-- The shared rules in `docs/shared/` are changed in
-  [dev-guidelines](https://github.com/ortwic/dev-guidelines) only.
