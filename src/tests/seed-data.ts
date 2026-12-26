@@ -15,7 +15,7 @@ export async function seedData(store: Firestore) {
         await setDoc(docRef, data);
     }
 
-    await setData<Guide>('guides', { id: GUIDE1_ID, lang: 'en', title: 'guide', order: 0, domain: 'localhost', caption: 'caption', overview: 'overview', description: 'description' });
+    await setData<Guide>('guides', { id: GUIDE1_ID, lang: 'en', title: 'guide', order: 0, domain: 'localhost', caption: 'caption', description: 'description', content: [] });
     await setData<Unit>(`guides/${GUIDE1_ID}/units`, unit1);
     await setData<Unit>(`guides/${GUIDE1_ID}/units`, { id: UNIT2_ID, title: 'unit #2', order: 0, caption: 'caption 2', description: 'description 2' });
 
