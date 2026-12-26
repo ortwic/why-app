@@ -1,7 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
+import { FirebaseApp } from '@angular/fire/app';
+import { Analytics } from '@angular/fire/analytics';
 import { of } from 'rxjs';
 
+import { firebaseProviders } from '../../../tests/test.config';
 import { BlogPostComponent } from './blog-post.component';
 import { BlogService } from '../../services/content/blog.service';
 
@@ -15,8 +18,9 @@ describe('BlogPostComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BlogPostComponent],
+      imports: [...firebaseProviders(), BlogPostComponent],
       providers: [
+        { provide: Analytics, useValue: { app: { options: {} } } },
         { 
           provide: ActivatedRoute, 
           useValue: { 
@@ -27,14 +31,15 @@ describe('BlogPostComponent', () => {
         {
           provide: BlogService,
           useValue: { 
-            getDocument() {
-              return Promise.resolve({});
+            getBlogPost() {
+              return of({ title: '' });
             }
           }
         }
       ]
     })
     .compileComponents();
+    TestBed.inject(FirebaseApp);
     
     fixture = TestBed.createComponent(BlogPostComponent);
     component = fixture.componentInstance;
