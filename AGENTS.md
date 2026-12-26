@@ -4,9 +4,10 @@ Only what is specific for this project. Everything else is in these files:
 
 | File | Content | Read |
 |---|---|---|
-| [agents.md](docs/shared/agents.md) | rules for agents, sessions and tokens | always |
+| [agent-rules.md](docs/shared/agent-rules.md) | rules for agents, sessions and tokens | always |
 | [contributing.md](docs/shared/contributing.md) | branches, commits, pull requests | before changing anything |
 | [style-guide.md](docs/shared/style-guide.md) | code, names, files, tests | before changing code or tests |
+| [rxjs.md](docs/shared/rxjs.md), [firebase.md](docs/shared/firebase.md) | rules per technology | before changing code |
 
 ## Project
 
