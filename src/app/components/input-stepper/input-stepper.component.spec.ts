@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InputStepperComponent } from './input-stepper.component';
+import { CommonService } from '../../services/common/common.service';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 describe('InputStepperComponent', () => {
@@ -9,7 +10,8 @@ describe('InputStepperComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InputStepperComponent, NoopAnimationsModule]
+      imports: [InputStepperComponent, NoopAnimationsModule],
+      providers: [{ provide: CommonService, useValue: { getResource: () => '' } }]
     })
     .compileComponents();
     
