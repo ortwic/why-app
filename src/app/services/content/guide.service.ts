@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { orderBy } from '@angular/fire/firestore';
 import { filter, map, Observable, ReplaySubject, Subscription, take, tap } from 'rxjs';
 import { FirestoreService } from '../../core/firestore.service';
-import { Guide } from '../../models/guide.model';
+import { Guide, GuideConfig } from '../../models/guide.model';
 import { StartContent } from '../../models/page.model';
 import { UserDataService } from '../user/user-data.service';
 
@@ -36,6 +36,10 @@ export class GuideService extends FirestoreService<Guide> implements OnDestroy {
             throw new Error('GuideService not initialized');
         }
         return id;
+    }
+
+    get currentConfig(): GuideConfig | undefined {
+        return this.current().config;
     }
 
     ngOnDestroy(): void {
